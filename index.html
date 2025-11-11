@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+      <html lang="it">
+      <head>
+      <meta charset="UTF-8" />
+      <title>Elenco Film Sakila</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- DataTables CSS e JS -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" />
+  <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+
+</head>
+<body>
+
+<h1>Elenco Film Sakila</h1>
+
+<table id="filmTable" class="display" style="width:100%">
+  <thead>
+  <tr>
+    <th>Film ID</th>
+    <th>Titolo</th>
+    <th>Descrizione</th>
+    <th>Anno</th>
+    <th>ID Lingua</th>
+    <th>Durata Noleggio</th>
+    <th>Prezzo Noleggio</th>
+  </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  $(document).ready(function() {
+    $('#filmTable').DataTable({
+      "ajax": 'films.php',
+      "columns": [
+        { "data": "film_id" },
+        { "data": "title", "orderable": true, "searchable": true, "render": null },
+        { "data": "description" },
+        { "data": "release_year" },
+        { "data": "language_id" },
+        { "data": "rental_duration" },
+        { "data": "rental_rate" }
+      ],
+      "language": {
+        "url": "//cdn.datatables.net/plug-ins/1.13.4/i18n/Italian.json"
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+</title>
+</head>
+<body>
+
+</body>
+</html>
